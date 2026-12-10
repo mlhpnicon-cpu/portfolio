@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mai Phương — Graphic Designer & Video Editor</title>
+  <meta name="description" content="Portfolio của Mai Phương — Senior Graphic Designer & Video Editor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css?v=202612101237" />
+</head>
+<body>
+
+  <!-- 0. MÀN MỞ ĐẦU -->
+  <div class="loader" id="loader">
+    <div class="loader__panel">
+      <div class="loader__name" id="loaderName"></div>
+      <span class="loader__pct" id="loaderPct">000</span>
+      <span class="loader__tag mono">Portfolio · 2026</span>
+      <svg class="loader__curve" viewBox="0 0 100 10" preserveAspectRatio="none"><path id="loaderCurve" d="M0 0 H100 V0 Q50 0 0 0 Z" /></svg>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. ĐẦU TRANG: TÊN LỚN + TRANH (rê chuột để vỡ pixel) -->
+    <section class="hero" id="top">
+      <h1 class="hero__name display" id="heroName"></h1>
+      <p class="hero__tag display"><span id="role"></span><span id="role2"></span></p>
+      <div class="hero__side">
+        <p id="intro"></p>
+        <a class="hero__go magnet" href="#graphic">Xem dự án ↓</a>
+      </div>
+      <div class="hero__art" id="heroArt">
+        <img src="assets/hero/hero-art.webp" alt="Mai Phương vẽ trên máy tính bảng, bên cạnh là chú mèo đen" width="1498" height="731" decoding="async">
+        <canvas id="heroPix" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <!-- 2. LOGO KHÁCH HÀNG -->
+    <div class="clients"><div class="clients__track" id="clients"></div></div>
+
+    <!-- 3. GIỚI THIỆU -->
+    <section class="sec" id="about">
+      <div class="sec__label mono"><span>(01) Giới thiệu</span><span id="loc"></span></div>
+      <div class="about__text" id="aboutText"></div>
+      <div class="exp" id="exp"></div>
+    </section>
+
+    <!-- 4. GRAPHIC -->
+    <section id="graphic">
+      <div class="mega"><div class="mega__track display" id="megaG"></div></div>
+
+      <div class="show" id="show">
+        <div class="show__grid">
+          <dl class="show__meta mono" id="showMeta"></dl>
+          <div class="show__stage" id="stage" data-cursor="Xem"><div class="show__card bulge" id="card"></div></div>
+          <div class="show__list" id="showList"><div class="show__listTrack" id="listTrack"></div></div>
+        </div>
+        <div class="show__count"><div class="show__num display" id="showNum"><span>01</span></div><span class="mono muted" id="showTotal"></span></div>
+        <a class="show__cta mono" id="showCta" href="#">Xem dự án →</a>
+        <div class="show__bar" id="showBar"></div>
+      </div>
+
+      <div class="sec" style="padding-top:0">
+        <div class="mswipe" id="mswipe"></div>
+
+        <div class="grid-title"><h3>Tất cả dự án</h3><div class="filters" id="filters"></div></div>
+        <div class="pgrid" id="pgrid"></div>
+
+        <div class="archive">
+          <div class="sec__label mono" style="margin-bottom:0"><span>Dự án khác</span><span id="archCount"></span></div>
+          <div id="archive"></div>
+        </div>
+      </div>
+      <div class="apeek" id="apeek"></div>
+    </section>
+
+    <!-- 5. VIDEO -->
+    <section id="videos">
+      <div class="mega"><div class="mega__track display" id="megaV"></div></div>
+      <div class="sec" style="padding-top:40px">
+        <div class="vgrid" id="vgrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. PHOTOSHOOT & DECOR -->
+    <section id="photo">
+      <div class="mega"><div class="mega__track display" id="megaP"></div></div>
+      <div class="sec" style="padding-top:40px">
+        <div class="sec__label mono"><span>(Photoshoot &amp; Decor)</span><span id="shootCount"></span></div>
+        <div class="shoot__grid" id="shootGrid"></div>
+      </div>
+      <div class="reels" id="shootReels"></div>
+    </section>
+
+    <!-- 7. LIÊN HỆ -->
+    <section class="contact" id="contact">
+      <p class="mono" style="color:var(--accent)">(Liên hệ)</p>
+      <h2 class="contact__big display" id="cBig">
+        <span class="row"><span>Sẵn sàng cho</span></span>
+        <span class="row"><span>dự án <span class="hl">tiếp theo</span></span></span>
+      </h2>
+      <div class="contact__bottom">
+        <div><p class="mono muted">Email</p><a class="contact__mail magnet" id="mail"></a></div>
+        <div><p class="mono muted">Điện thoại</p><p id="phone" style="font-size:18px"></p></div>
+        <div class="contact__links mono" id="socials"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="vmodal" id="vmodal"><button class="vmodal__x" id="vclose">×</button><div class="vmodal__box" id="vbox"></div></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/content.js?v=202612101237"></script>
+  <script src="js/common.js?v=202612101237"></script>
+  <script src="js/home.js?v=202612101237"></script>
+</body>
+</html>
