@@ -280,6 +280,41 @@
     return `<div class="reel reel--${r.size || "m"}${r.dir < 0 ? " reel--rev" : ""}"><div class="reel__track" style="--dur:${r.imgs.length * 4.5}s">${one}${one}</div></div>`;
   }).join("");
 
+  /* Bấm ảnh Photoshoot & Decor → xem lớn đúng kích thước; ‹ › hoặc phím mũi tên để lướt qua cả bộ */
+  const shotList = [...SH.map(x => x.img), ...RL.flatMap(r => r.imgs)].map(n => `assets/shoots/${n}.jpg`);
+  const sb = document.createElement("div"); sb.className = "lightbox lightbox--nav";
+  sb.innerHTML = `<button class="lightbox__x mono">(Đóng)</button>
+    <button class="lightbox__nav lightbox__nav--prev" aria-label="Ảnh trước">‹</button>
+    <div class="lightbox__in" data-lenis-prevent><img alt=""></div>
+    <button class="lightbox__nav lightbox__nav--next" aria-label="Ảnh sau">›</button>
+    <span class="lightbox__n mono"></span>`;
+  document.body.appendChild(sb);
+  let shotI = 0;
+  const showShot = k => {
+    shotI = (k + shotList.length) % shotList.length;
+    $("img", sb).src = shotList[shotI];
+    $(".lightbox__n", sb).textContent = `${pad(shotI + 1)} / ${pad(shotList.length)}`;
+  };
+  const closeShot = () => { sb.classList.remove("is-open"); UI.lenis && UI.lenis.start(); };
+  $("#photo").addEventListener("click", e => {
+    const it = e.target.closest(".shoot, .reel__item"); if (!it) return;
+    const img = $("img", it); if (!img || !img.naturalWidth) return;   // chưa có ảnh thì thôi
+    const k = shotList.indexOf(new URL(img.src).pathname.replace(/^.*?(assets\/)/, "$1"));
+    showShot(k < 0 ? 0 : k); sb.classList.add("is-open"); UI.lenis && UI.lenis.stop();
+  });
+  $$(".shoot, .reel__item").forEach(el => el.dataset.cursor = "Phóng to");
+  sb.addEventListener("click", e => {
+    if (e.target.closest(".lightbox__nav--prev")) return showShot(shotI - 1);
+    if (e.target.closest(".lightbox__nav--next")) return showShot(shotI + 1);
+    if (e.target === sb || e.target.closest(".lightbox__x") || e.target.tagName === "IMG") closeShot();
+  });
+  addEventListener("keydown", e => {
+    if (!sb.classList.contains("is-open")) return;
+    if (e.key === "Escape") closeShot();
+    if (e.key === "ArrowLeft") showShot(shotI - 1);
+    if (e.key === "ArrowRight") showShot(shotI + 1);
+  });
+
   /* =========================================================
      0. MÀN MỞ ĐẦU
      ========================================================= */
