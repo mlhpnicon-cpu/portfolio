@@ -180,7 +180,7 @@ img, video { display: block; max-width: 100%; }
 .apeek.is-on { opacity: 1; transform: scale(1); }
 
 /* ---------- VIDEO ---------- */
-.vgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.vgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .vcard { display: block; }
 .vcard .media { aspect-ratio: 9/16; border-radius: 6px; }
 .vcard .media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.6)); pointer-events: none; }
@@ -452,3 +452,9 @@ img, video { display: block; max-width: 100%; }
   .lightbox--nav .lightbox__in, .lightbox--nav .lightbox__in img { max-width: 94vw; max-height: 80vh; }
   .lightbox__n { bottom: 30px; }
 }
+
+/* Popup video: phát file mp4, nút ‹ › khi dự án có nhiều video */
+.vmodal__box video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.vmodal .lightbox__nav, .vmodal .lightbox__n { display: none; }
+.vmodal.has-nav .lightbox__nav { display: block; }
+.vmodal .lightbox__n { display: block; }

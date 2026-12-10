@@ -241,7 +241,7 @@
       if (vid && vid !== "none") vid.play().catch(() => {});
     });
     card.addEventListener("mouseleave", () => { if (vid && vid !== "none") vid.pause(); });
-    card.addEventListener("click", e => { e.preventDefault(); openVideo(v, card.dataset.i === "3"); });
+    card.addEventListener("click", e => { e.preventDefault(); openVideo(v); });
   });
   function embed(l) {
     let m;
@@ -250,15 +250,41 @@
     if ((m = l.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) return `https://drive.google.com/file/d/${m[1]}/preview`;
     return l;
   }
-  function openVideo(v, wide) {
-    const box = $("#vbox"); box.classList.toggle("is-wide", wide);
-    box.innerHTML = v.link ? `<iframe src="${esc(embed(v.link))}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
-      : `<div class="media" style="height:100%;background:#1b1b1b"><div class="media__ph" style="color:#888"><div style="background:#1b1b1b"><b>Video đầy đủ</b>dán link YouTube vào content.js</div></div></div>`;
-    $("#vmodal").classList.add("is-open"); UI.lenis && UI.lenis.stop();
+  /* Popup video: có link YouTube/Drive thì nhúng link; không thì phát file đã nén v1.mp4, v2.mp4…
+     Dự án nhiều video → nút ‹ › (hoặc phím mũi tên) để xem video khác; khung tự đổi dọc/ngang theo video */
+  let curV = null, clipI = 0;
+  const vm = $("#vmodal");
+  vm.insertAdjacentHTML("beforeend", `<button class="lightbox__nav lightbox__nav--prev" id="vprev" aria-label="Video trước">‹</button>
+    <button class="lightbox__nav lightbox__nav--next" id="vnext" aria-label="Video sau">›</button><span class="lightbox__n mono" id="vnum"></span>`);
+  function showClip(k) {
+    const n = curV.clips; clipI = (k + n) % n;
+    const box = $("#vbox");
+    box.innerHTML = `<video src="assets/videos/${esc(curV.slug)}/v${clipI + 1}.mp4" controls autoplay playsinline></video>`;
+    const vid = $("video", box);
+    vid.addEventListener("loadedmetadata", () => box.classList.toggle("is-wide", vid.videoWidth > vid.videoHeight));
+    $("#vnum").textContent = n > 1 ? `${curV.title} · ${pad(clipI + 1)} / ${pad(n)}` : curV.title;
   }
-  const closeV = () => { $("#vmodal").classList.remove("is-open"); $("#vbox").innerHTML = ""; UI.lenis && UI.lenis.start(); };
-  $("#vclose").onclick = closeV; $("#vmodal").addEventListener("click", e => { if (e.target.id === "vmodal") closeV(); });
-  addEventListener("keydown", e => { if (e.key === "Escape") closeV(); });
+  function openVideo(v) {
+    curV = v; const box = $("#vbox"), many = !v.link && v.clips > 1;
+    vm.classList.toggle("has-nav", many);
+    if (v.link) { box.classList.remove("is-wide"); box.innerHTML = `<iframe src="${esc(embed(v.link))}" allow="autoplay; fullscreen" allowfullscreen></iframe>`; $("#vnum").textContent = v.title; }
+    else if (v.clips) showClip(0);
+    else return;   // chưa có video thì không mở popup
+    vm.classList.add("is-open"); UI.lenis && UI.lenis.stop();
+  }
+  const closeV = () => { vm.classList.remove("is-open"); $("#vbox").innerHTML = ""; UI.lenis && UI.lenis.start(); };
+  $("#vclose").onclick = closeV;
+  vm.addEventListener("click", e => {
+    if (e.target.id === "vmodal") closeV();
+    if (e.target.id === "vprev") showClip(clipI - 1);
+    if (e.target.id === "vnext") showClip(clipI + 1);
+  });
+  addEventListener("keydown", e => {
+    if (!vm.classList.contains("is-open")) return;
+    if (e.key === "Escape") closeV();
+    if (vm.classList.contains("has-nav") && e.key === "ArrowLeft") showClip(clipI - 1);
+    if (vm.classList.contains("has-nav") && e.key === "ArrowRight") showClip(clipI + 1);
+  });
 
   /* =========================================================
      6. LIÊN HỆ

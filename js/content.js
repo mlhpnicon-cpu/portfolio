@@ -177,13 +177,17 @@ window.PORTFOLIO = {
   /* ---------- VIDEO ----------
      preview: đoạn 5–8s không tiếng (preview.mp4) — tự chạy khi rê chuột
      link: link YouTube/Vimeo/Drive của video đầy đủ                    */
+  /* clips: số video đã nén trong assets/videos/<slug>/ (v1.mp4, v2.mp4…) — bấm thẻ xem lần lượt
+     preview.mp4 + cover.jpg cùng thư mục. Có link YouTube/Drive thì ưu tiên link. */
   videos: [
-    { slug: "zoetis",         title: "Zoetis",           type: "Brand Lifestyle",   link: "" },
-    { slug: "mfit",           title: "MFIT",             type: "Mini Biography",    link: "" },
-    { slug: "go",             title: "GO!",              type: "AI Video",          link: "" },
-    { slug: "yehub-partners", title: "Yehub & Partners", type: "Corporate Portfolio", link: "" },
-    { slug: "tea-plus",       title: "TEA+",             type: "Social Media",      link: "" },
-    { slug: "tiktok-shop",    title: "TikTok Shop",      type: "Social Commerce",   link: "" }
+    { slug: "zoetis",         title: "Zoetis",           type: "Brand Lifestyle",     clips: 3, link: "" },
+    { slug: "mfit",           title: "MFIT",             type: "Mini Biography",      clips: 1, link: "" },
+    { slug: "go",             title: "GO!",              type: "AI Video",            clips: 4, link: "" },
+    { slug: "yehub-partners", title: "Yehub & Partners", type: "Corporate Portfolio", clips: 1, link: "" },
+    { slug: "tea-plus",       title: "TEA+",             type: "Social Media",        clips: 4, link: "" },
+    { slug: "tiktok-shop",    title: "TikTok Shop",      type: "Social Commerce",     clips: 1, link: "" },
+    { slug: "la-ca-cafe",     title: "Lá Cà",            type: "Social Video",        clips: 1, link: "" },
+    { slug: "innity",         title: "Innity",           type: "Event Video",         clips: 2, link: "" }
   ],
 
   /* ---------- PHOTOSHOOT & DECOR ----------
