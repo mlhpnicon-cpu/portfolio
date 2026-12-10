@@ -414,3 +414,25 @@ img, video { display: block; max-width: 100%; }
   .cs-site__fr--m { width: min(80vw, calc(74svh * .46)); }
   .cs-site.has-m .cs-site__fr--d { display: none; }
 }
+
+/* ===== Trang Bài đăng (posts.html) ===== */
+.posts__bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: clamp(28px, 4vw, 48px); }
+.posts__list { list-style: none; margin: 0; padding: 0 var(--pad) clamp(100px, 12vw, 180px); border-top: 1px solid var(--line); }
+.post { display: grid; grid-template-columns: 120px 1fr 200px auto; align-items: baseline; gap: 24px; padding: clamp(20px, 2.4vw, 34px) 0; border-bottom: 1px solid var(--line); position: relative; }
+.post.is-hidden { display: none; }
+.post__main { display: grid; gap: 6px; }
+.post__client { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.post__title { font-size: clamp(26px, 3.4vw, 54px); line-height: .98; text-transform: uppercase; font-weight: 500; transition: transform .6s var(--ease), color .3s; }
+.post:hover .post__title { transform: translateX(14px); }
+.post__go { display: flex; gap: 18px; white-space: nowrap; font-size: 13px; }
+.post__go a { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.posts__pv { position: fixed; left: 0; top: 0; z-index: 30; width: min(300px, 22vw); pointer-events: none; translate: 24px -50%; opacity: 0; scale: .85; transition: opacity .35s, scale .5s var(--ease); }
+.posts__pv.is-on { opacity: 1; scale: 1; }
+.posts__pv img { display: block; width: 100%; border-radius: 4px; box-shadow: 0 20px 50px rgba(0,0,0,.18); }
+@media (max-width: 900px) {
+  .post { grid-template-columns: 1fr auto; gap: 8px 16px; }
+  .post__main { grid-column: 1 / -1; order: -1; }
+  .post__type { text-align: right; }
+  .post__go { grid-column: 1 / -1; }
+  .posts__pv { display: none; }
+}

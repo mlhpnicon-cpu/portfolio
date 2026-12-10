@@ -39,10 +39,9 @@ window.PORTFOLIO = {
   clients: ["Innity", "Yehub", "VietMoney", "Nafoods", "Zoetis", "GO!", "TEA+", "TikTok Shop", "La Mi Cosmetics", "Align Lab"],
 
   /* mỗi đoạn kết thúc bằng \n\n (xuống đoạn) */
-  about: "Mình là Mai Phương, xuất phát từ ngành thiết kế thời trang và bén duyên với thiết kế đồ họa.\n\n" +
-    "Hơn 8 năm làm nghề, mình có cơ hội trải nghiệm nhiều lĩnh vực sáng tạo khác nhau, từ nhận diện thương hiệu, bao bì, giao diện website, quảng cáo số đến sản xuất video.\n\n" +
-    "Mình thích quan sát, tìm tòi và thử nghiệm những cách thể hiện mới. Với mình, thiết kế không chỉ là làm cho mọi thứ trở nên đẹp hơn, mà còn là cách truyền tải một ý tưởng, một câu chuyện hay một cảm xúc.\n\n" +
-    "Mình không muốn giới hạn bản thân trong một vai trò sáng tạo cố định. Vẫn còn nhiều thứ mình muốn học, muốn thử và muốn tự tay tạo ra.",
+  /* bản rút gọn 2026-12-10 (bản dài cũ 4 đoạn: xem NOI-DUNG-WEB.md) */
+  about: "Mình là Mai Phương, từ thiết kế thời trang bén duyên với đồ họa. Hơn 8 năm làm nhận diện thương hiệu, bao bì, website, quảng cáo số và video.\n\n" +
+    "Với mình, thiết kế không chỉ để đẹp, mà để kể một ý tưởng, một câu chuyện hay một cảm xúc.",
 
   experience: [
     { company: "Yehub & Partners", industry: "Agency · Freelance", time: "2025 — Nay",
@@ -137,6 +136,42 @@ window.PORTFOLIO = {
     { slug: "mon-man", title: "Mơn Man", category: "branding", level: "hidden", client: "Mơn Man", year: "", role: "Brand Designer", color: "#E8DCCB", summary: "", gallery: [] },
     { slug: "veras", title: "Veras", category: "web-app", level: "hidden", client: "Veras", year: "", role: "UI Designer", color: "#E9D7DA", summary: "", gallery: [] },
     { slug: "wander-world", title: "Wander World", category: "branding", level: "hidden", client: "Wander World", year: "", role: "Brand Designer", color: "#E4E0F0", summary: "", gallery: [] }
+  ],
+
+  /* ---------- BÀI ĐĂNG (trang posts.html) ----------
+     url: link bài Facebook · type: chữ hiện trên trang · group: nút lọc
+     date: "YYYY-MM-DD" (để trống nếu không nhớ) · project: slug dự án nếu có trang dự án
+     img: ảnh đại diện assets/posts/<img>.jpg — chưa có ảnh thì tự ẩn, chỉ hiện chữ
+     Thêm bài: thêm 1 dòng, thứ tự không quan trọng (trang tự xếp mới nhất lên đầu)   */
+  posts: [
+    { img: "01", client: "Innity", title: "Hiểu đúng bản thân – Tiến thêm vạn bước", type: "Photo recap", group: "Photo recap", date: "2023-03-16",
+      url: "https://www.facebook.com/InnityVietnamOfficial/posts/pfbid02bu7NuhE8b5vepAkMi4SmoU6z4Ns9XimEsv274yAqSmiqffcttPehgTXcjKxSzgaLl" },
+    { img: "02", client: "Innity", title: "Chúc mừng 20/10", type: "Social post", group: "Social post", date: "2023-10-20",
+      url: "https://www.facebook.com/photo/?fbid=765412935597391&set=a.491269339678420" },
+    { img: "03", client: "Innity Vietnam", title: "Sinh nhật Innity Vietnam", type: "Photo recap", group: "Photo recap", date: "2023-10-24",
+      url: "https://www.facebook.com/InnityVietnamOfficial/posts/pfbid04e7cSRmiA1NdYjUwJfNH2MtDS5KVBvHuD9JK7iqjCinsuroUf3kYvWE3SJ1EeVBtl" },
+    { img: "04", client: "Innity", title: "Avatar fanpage", type: "Avatar", group: "Avatar", date: "2023-12-15",
+      url: "https://www.facebook.com/photo/?fbid=799789325493085&set=a.491269346345086" },
+    { img: "05", client: "Innity", title: "Tết 2024", type: "Photo recap", group: "Photo recap", date: "2024-02-01",
+      url: "https://www.facebook.com/InnityVietnamOfficial/posts/pfbid02ZieR4EtDNeX2jXvVMyEnUGoo6q1sJUGi3Xfyb3VRy9w9PysVFLi7fHxZxCxEh1vEl" },
+    { img: "06", client: "Innity", title: "Thông báo Company Trip", type: "Video", group: "Video", date: "2024-02-29",
+      url: "https://www.facebook.com/reel/2706990912796351" },
+    { img: "07", client: "Innity", title: "Quốc tế Phụ nữ 8/3", type: "Photo recap · Decor", group: "Photo recap", date: "2024-03-18",
+      url: "https://www.facebook.com/InnityVietnamOfficial/posts/pfbid0uSJ3pZjArYcxrf2Yh8tbNKeVJC2yBadqSrqCP5KaoLMkVVcpdKiJttm58zYFDdxAl" },
+    { img: "08", client: "Innity", title: "Avatar fanpage", type: "Avatar", group: "Avatar", date: "2024-12-02",
+      url: "https://www.facebook.com/photo/?fbid=1041635811308434&set=a.491269346345086" },
+    { img: "09", client: "Innity", title: "Christmas", type: "Photo recap", group: "Photo recap", date: "2024-12-24",
+      url: "https://www.facebook.com/photo/?fbid=1057935833011765&set=a.491269339678420" },
+    { img: "10", client: "Innity", title: "Tết 2025", type: "Photo & video", group: "Photo recap", date: "2025-02-06",
+      url: "https://www.facebook.com/InnityVietnamOfficial/posts/pfbid02Not7ekJvZb74u4J8zcoLKwMkEHCBVxmPBKzuo6meeqGww7Mh5jSTQ2L4BMHLroB3l" },
+    { img: "11", client: "Yehub & Partners", title: "Social post fanpage", type: "Social post", group: "Social post", date: "", project: "yehub",
+      url: "https://www.facebook.com/YehubandPartnersGiftInnovations" },
+    { img: "12", client: "Chagee", title: "Retouch ảnh sản phẩm", type: "Retouch", group: "Retouch", date: "2024-11-23",
+      url: "https://www.facebook.com/chagee.vn/posts/pfbid024pbdifKur8rsNGfKudVnhsWF9SaVwX2yiAhs2zmiCe8SyvTg1zxQCzuANvnCjp2ol" },
+    { img: "13", client: "AQUA Việt Nam", title: "Sắm điều hoà AQUA, săn quà A QUÁ ĐÃAA", type: "Social post", group: "Social post", date: "2025-04-15", project: "aqua",
+      url: "https://www.facebook.com/aquavietnam/posts/pfbid02zGCWUnDNqPMbzgzg7Qu5dA4RQV3CKayUNzUyhY7QS7Hjr5rZECfh19QEzNsRp1kQl" },
+    { img: "14", client: "AQUA Việt Nam", title: "Social post chương trình khuyến mãi", type: "Social post", group: "Social post", date: "2025-03-21", project: "aqua",
+      url: "https://www.facebook.com/photo.php?fbid=648581361239736&set=pb.100082636330845.-2207520000&type=3" }
   ],
 
   /* ---------- VIDEO ----------

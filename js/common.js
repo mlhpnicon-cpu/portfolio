@@ -31,8 +31,23 @@ window.UI = (function () {
   }
   function fallback(img) {
     const rest = (img.dataset.fb || "").split("|").filter(Boolean);
-    if (!rest.length) return img.remove();
+    if (!rest.length) return hideEmpty(img);
     img.dataset.fb = rest.slice(1).join("|"); img.src = rest[0];
+  }
+  /* Chỉ trong trang con dự án (project.html): chưa có file ảnh → ẩn hẳn ô đó, không hiện khung trống.
+     Hàng/khối hết ảnh thì ẩn luôn. Trang chủ giữ nguyên như cũ. */
+  function hideEmpty(img) {
+    const box = img.closest(".cs .cs-cell, .cs .cs-hero");
+    img.remove();
+    if (!box) return;
+    const row = box.closest(".cs-row"), gal = box.closest(".cs-gallery, .cs-media");
+    box.remove();
+    if (row && !row.querySelector(".cs-cell")) {
+      const cap = row.nextElementSibling; if (cap && cap.classList.contains("cs-cap")) cap.remove();
+      row.remove();
+    }
+    if (gal && !gal.querySelector(".cs-cell")) gal.remove();
+    clearTimeout(rf); rf = setTimeout(() => ScrollTrigger.refresh(), 200);
   }
   const projPath = p => `assets/projects/${p.slug}/`;
   const cover = p => projPath(p) + "cover.jpg";
@@ -175,10 +190,10 @@ window.UI = (function () {
     document.body.insertAdjacentHTML("afterbegin", `
       <header class="hdr">
         <a href="index.html" class="hdr__logo">P.</a>
-        <nav class="hdr__links mono"><a href="index.html#about">(Giới thiệu)</a><a href="index.html#graphic">(Graphic)</a><a href="index.html#videos">(Video)</a><a href="index.html#photo">(Photo)</a><a href="index.html#contact">(Liên hệ)</a></nav>
+        <nav class="hdr__links mono"><a href="index.html#about">(Giới thiệu)</a><a href="index.html#graphic">(Graphic)</a><a href="index.html#videos">(Video)</a><a href="index.html#photo">(Photo)</a><a href="posts.html">(Bài đăng)</a><a href="index.html#contact">(Liên hệ)</a></nav>
       </header>
       <div class="menu"><div class="menu__box">
-        <a href="index.html#graphic">Graphic</a><a href="index.html#videos">Video</a><a href="index.html#photo">Photo &amp; Decor</a><a href="index.html#about">Giới thiệu</a>
+        <a href="index.html#graphic">Graphic</a><a href="index.html#videos">Video</a><a href="index.html#photo">Photo &amp; Decor</a><a href="posts.html">Bài đăng</a><a href="index.html#about">Giới thiệu</a>
         <a href="mailto:${esc(P.email)}" class="is-cta">Liên hệ</a></div>
         <button class="menu__btn" aria-label="Menu"><i></i><i></i></button></div>`);
   }
