@@ -243,6 +243,7 @@ img, video { display: block; max-width: 100%; }
 .cs-row--8-4 { grid-template-columns: 2fr 1fr; }
 .cs-row--4-8 { grid-template-columns: 1fr 2fr; }
 .cs-row--c { grid-template-columns: 1fr; padding-inline: calc(var(--pad) + 22%); }
+.cs-row--3-3 { grid-template-columns: 1fr 1fr; padding-inline: calc(var(--pad) + 22%); }
 /* 8-4: hai ảnh cao bằng nhau, ô nhỏ = 4:5 */
 .cs-row--8-4 .media, .cs-row--4-8 .media { aspect-ratio: auto; height: calc((100cqw - var(--gut)) / 3 * 1.25); }
 .cs-cell { cursor: zoom-in; will-change: transform; }
@@ -339,7 +340,7 @@ img, video { display: block; max-width: 100%; }
   .cs-row--4-4-4 { grid-template-columns: 1fr 1fr; }
   .cs-row--8-4 .media, .cs-row--4-8 .media { height: auto; aspect-ratio: 4/5; }
   .cs-row--8-4 .cs-cell:first-child .media, .cs-row--4-8 .cs-cell:last-child .media { aspect-ratio: 8/5; }
-  .cs-row--c { padding-inline: var(--pad); }
+  .cs-row--c, .cs-row--3-3 { padding-inline: var(--pad); }
   .cs-colors { flex-direction: column; height: auto; }
   .cs-sw { min-height: 96px; }
   .cs-bar b { font-size: 18px; }

@@ -110,7 +110,7 @@ window.PORTFOLIO = {
     { slug: "hsbc", title: "HSBC", category: "print", level: "normal", client: "HSBC", year: "", role: "Designer", color: "#E8E6E1",
       summary: "", link: "", gallery: ["16/9", "16/9", "16/9"] },
     { slug: "aqua", title: "AQUA", category: "print", level: "normal", client: "AQUA Việt Nam", year: "2025", role: "Senior Designer", color: "#CFE0F5",
-      summary: "Key visual cho chương trình khuyến mãi “Sắm điều hoà AQUA, săn quà A QUÁ ĐÃAA”: người mẫu, sản phẩm điều hoà, xe VinFast VF3 làm giải thưởng và mã QR tham gia.", link: "", gallery: ["1/1"] },
+      summary: "Key visual cho chương trình khuyến mãi “Sắm điều hoà AQUA, săn quà A QUÁ ĐÃAA”: người mẫu, sản phẩm điều hoà, xe VinFast VF3 làm giải thưởng và mã QR tham gia.", link: "", gallery: [] },
     { slug: "9helmets", title: "9Helmets", category: "branding", level: "normal", client: "9Helmets", year: "2017", role: "Junior Designer", color: "#D9D9D9",
       summary: "Bộ nhận diện cho thương hiệu mũ bảo hiểm 9Helmets.", link: "https://www.facebook.com/NonBaoHiem.Dep.9Helmets", gallery: ["16/9"] },
     { slug: "phuong-vy", title: "Phượng Vỹ Paint", category: "web-app", level: "normal", client: "Phượng Vỹ", year: "2017–2021", role: "Designer", color: "#F2C14E",

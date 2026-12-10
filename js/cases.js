@@ -209,6 +209,25 @@ window.CASES = {
     ]
   },
 
+  /* AQUA: chỉ hình, chữ bổ sung sau */
+  aqua: {
+    tagline: "",
+    scope: "Key visual · POSM · Social",
+    hero: "cover",
+    blocks: [
+      { t: "row", cols: "12", r: "2400/1282", items: [{ n: "01", note: "Master KV" }] },
+      { t: "row", cols: "12", r: "2560/667", items: [{ n: "02", note: "Banner 2560×667" }] },
+      { t: "gallery", label: "Ứng dụng",
+        rows: [
+          { cols: "c", r: "938/1400", items: [{ n: "03", note: "Social post chính" }] },
+          { cols: "4-4-4", r: "1/1", items: [{ n: "04" }, { n: "05" }, { n: "06" }] },
+          { cols: "6-6", r: "1/1", items: [{ n: "07", note: "Social post" }, { n: "08", note: "Wobbler" }] },
+          { cols: "6-6", r: "1240/1754", items: [{ n: "09", note: "Leaflet mặt trước" }, { n: "10", note: "Leaflet mặt sau" }] },
+          { cols: "3-3", items: [{ n: "11", note: "Standee 60×140", r: "1114/2600", full: true }, { n: "12", note: "Standee 80×180", r: "1155/2600", full: true }] }
+        ] }
+    ]
+  },
+
   "dat-butter": {
     tagline: "Bốn vị bơ, một gia đình bao bì dễ nhận ra trên kệ.",
     scope: "Bao bì · Brochure · Poster",

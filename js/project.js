@@ -51,7 +51,8 @@
     const src = dir + o.n + ".jpg";
     const rr = o.r || r;
     const lab = (o.note ? o.note + " · " : "") + (rr ? rr.replace("/", ":") : "");
-    return `<div class="cs-cell${tall || (rr && ratio(rr) < .5) ? " is-tall" : ""}">${media(src, rr && ratio(rr) < .5 ? "4/5" : rr, lab)}</div>`;
+    const crop = !o.full && rr && ratio(rr) < .5;   // ảnh quá dài → cắt khung 4:5 (full: true = hiện trọn)
+    return `<div class="cs-cell${tall || crop ? " is-tall" : ""}">${media(src, crop ? "4/5" : rr, lab)}</div>`;
   }
   function row(b) {
     const cols = b.cols || "12";
