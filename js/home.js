@@ -365,5 +365,35 @@
     }
   }
 
+  /* Mở trang bằng link có #mục (vd index.html#videos): trình duyệt nhảy tới trước khi
+     phần Graphic được ghim làm dài trang ra → nhảy sai chỗ. Đợi ảnh/font + ScrollTrigger
+     tính xong rồi cuộn lại đúng vị trí. */
+  function goHash(instant) {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    const t = document.getElementById(id); if (!t) return;
+    // Lenis nhớ chiều dài trang cũ → resize() trước, nếu không nó chặn ở vị trí cũ
+    const jump = imm => {
+      const y = t.getBoundingClientRect().top + scrollY;
+      if (!UI.lenis) return scrollTo(0, y);
+      UI.lenis.resize(); if (imm) scrollTo(0, y);
+      UI.lenis.scrollTo(y, { immediate: imm, force: true });
+    };
+    // ảnh phía trên mục cần tới: tải ngay (bỏ lazy) để trang không dài thêm sau khi đã nhảy
+    $$("img[loading=lazy]").forEach(im => { if (im.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) im.loading = "eager"; });
+    ScrollTrigger.refresh(); jump(instant);
+    if (!instant || !window.ResizeObserver) return;
+    // 4 giây đầu: trang còn đổi chiều cao (ảnh tải xong) thì nhảy lại; người dùng tự cuộn thì thôi
+    let stop = false;
+    const ro = new ResizeObserver(() => { if (!stop) { ScrollTrigger.refresh(); jump(true); } });
+    const quit = () => { stop = true; ro.disconnect(); };
+    ro.observe(document.body);
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => addEventListener(ev, quit, { once: true, passive: true }));
+    setTimeout(quit, 4000);
+  }
+  if ("scrollRestoration" in history && location.hash) history.scrollRestoration = "manual";
+  const loaded = new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r, { once: true }));
+  Promise.all([loaded, document.fonts ? document.fonts.ready : 0]).then(() => setTimeout(() => goHash(true), 60));
+  addEventListener("hashchange", () => goHash(false));
+
   UI.init();
 })();

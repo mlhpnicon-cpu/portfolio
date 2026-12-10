@@ -141,9 +141,13 @@ window.UI = (function () {
   /* Cuộn tới mục trong trang (link #...) */
   function initAnchors() {
     document.addEventListener("click", e => {
-      const a = e.target.closest('a[href^="#"]'); if (!a) return;
-      const id = a.getAttribute("href"); if (id.length < 2) return;
-      const t = $(id); if (!t) return;
+      const a = e.target.closest('a[href*="#"]'); if (!a) return;
+      // link "#x" hoặc "index.html#x" khi đang ở chính trang đó → cuộn mượt, không tải lại
+      const pg = u => u.replace(/\/index\.html$/, "/");
+      if (pg(a.pathname) !== pg(location.pathname) || a.host !== location.host) return;
+      const id = a.hash; if (id.length < 2) return;
+      const t = document.getElementById(decodeURIComponent(id.slice(1))); if (!t) return;
+      history.replaceState(null, "", id);
       e.preventDefault();
       lenis ? lenis.scrollTo(t, { duration: 1.6 }) : t.scrollIntoView({ behavior: "smooth" });
     });
