@@ -107,8 +107,7 @@ window.CASES = {
       { t: "row", cols: "c", r: "2000/1822", items: [{ n: "07", note: "Logo hoàn chỉnh" }] },
 
       { t: "colors", label: "Màu sắc", head: "Navy và vàng gold",
-        items: [{ name: "Xanh navy", hex: "#0D286D" }, { name: "Vàng gold", hex: "#FFC801" },
-                { name: "Kem", hex: "#F6F0E2" }, { name: "Xanh rêu", hex: "#006360" }] },
+        items: [{ name: "Xanh navy", hex: "#0D286D" }, { name: "Vàng gold", hex: "#FFC801" }] },
 
       { t: "gallery", label: "Ứng dụng", head: "Từ trình phát đến từng tập video",
         body: "Logo đi cùng dải chữ uốn lượn chạy qua thumbnail video, mẫu bài đăng và trình phát, để người nghe nhận ra chương trình ở bất kì nền tảng nào.",
